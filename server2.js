@@ -12,7 +12,7 @@ app.get("/", (req, res) => {
     res.sendFile(__dirname, "/dist/index.html");
   });
 
-  app.get("*", (req, res) => {
+  app.get("/*", (req, res) => {
     res.sendFile(__dirname, "/dist/index.html");
   });
 
