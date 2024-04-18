@@ -211,10 +211,12 @@ export class PedidoForm extends React.Component<PedidoFormProps, PedidoFormState
 
   onClientSelected = async (cliente) => {
     const { editablePedido, hojas, subzonas } = this.state;
-
+    console.log('cliente', cliente);
     const subzona = subzonas.find(sub => sub.sub_zona_id === cliente.zona_sub_id);
     const hoja = hojas.find(hoj => hoj.zona_id === subzona.zona_id);
     const precios = await PreciosService.getListaPrecio(cliente.lista_precio_id);
+    console.log('subzona', subzona)
+    console.log('hoja', hoja)
     //const ultimoPedido = await ClientesService.getLastPedidoCliente(cliente.cliente_id);
     //console.log('precios', precios);
     //console.log('ultimoPedido', ultimoPedido);
@@ -466,10 +468,19 @@ export class PedidoForm extends React.Component<PedidoFormProps, PedidoFormState
       label: e.envase_nombre
     }));
 
-    const hojasOptions = hojas.map(h => {
+    const hojasOptions = hojas.filter(h => {
+      const fecha = moment().utc();
+      const fechaHoja = moment(h.fecha).utc();
+      
+      if (selectedEnvio === 'dia') {
+        return fecha.format('DD-MM-YYYY') === fechaHoja.format('DD-MM-YYYY');
+      } else {
+        return fechaHoja.isAfter(fecha);
+      }
+    }).map(h => {
       const chofer = choferes.find(c => c.chofer_id === h.chofer_id);
       return {
-        label: `${startCase(chofer.apellido.toLowerCase())}, ${startCase(chofer.nombre.toLowerCase())} - ${h.hoja_ruta_numero}`,
+        label: `${moment(h.fecha).utc().format('DD-MM-YYYY')}-${startCase(chofer.apellido.toLowerCase())}, ${startCase(chofer.nombre.toLowerCase())} - ${h.hoja_ruta_numero}`,
         value: h.hoja_ruta_id
       };
     });
@@ -505,7 +516,7 @@ export class PedidoForm extends React.Component<PedidoFormProps, PedidoFormState
     }))
 
     const filteredComercios = this.filterComercios();
-    console.log('this.get', this.getUpdatedPedido());
+    
     return (
       <div className={styles.PedidoForm}>
         {nuevo && pedidoConfirmado && window.location.reload(false)}
