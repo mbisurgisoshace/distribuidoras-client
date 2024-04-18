@@ -6,7 +6,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const PUBLIC_FOLDER = path.join(__dirname, 'dist')
 
-//app.use(express.static(path.join(__dirname, "/dist")));
+app.use(express.static(path.join(__dirname, "/dist")));
 
 app.get("/", (req, res) => {
     res.sendFile(__dirname, "/dist/index.html");
