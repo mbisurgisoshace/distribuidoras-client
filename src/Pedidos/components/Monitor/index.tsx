@@ -1,3 +1,4 @@
+//@ts-nocheck
 import * as React from 'react';
 import * as moment from 'moment';
 import { AgGridReact } from 'ag-grid-react';

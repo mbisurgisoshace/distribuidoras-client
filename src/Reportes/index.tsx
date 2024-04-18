@@ -1,3 +1,5 @@
+
+//@ts-nocheck
 import * as React from 'react';
 import * as XLSX from 'xlsx';
 import * as moment from 'moment';

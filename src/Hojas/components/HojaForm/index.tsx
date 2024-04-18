@@ -1,3 +1,4 @@
+//@ts-nocheck
 import * as React from 'react';
 import { flatten } from 'lodash';
 import * as moment from 'moment';

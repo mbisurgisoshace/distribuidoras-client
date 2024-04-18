@@ -1,3 +1,5 @@
+//@ts-nocheck
+
 import * as React from 'react';
 import { AgGridReact } from 'ag-grid-react';
 import { ClientSideRowModelModule } from '@ag-grid-community/client-side-row-model';

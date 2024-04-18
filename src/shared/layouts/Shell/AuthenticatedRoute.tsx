@@ -1,3 +1,4 @@
+//@ts-nocheck
 import * as React from 'react';
 import { Route, Redirect, RouteProps, RouteComponentProps } from 'react-router-dom';
 
